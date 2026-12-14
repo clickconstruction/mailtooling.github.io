@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Mail Privacy Policy · Local Mail for Mac</title>
+<meta name="description" content="How Local Mail for Mac uses Gmail, stores mail, works with agents and connected services, and lets you disconnect and remove data.">
+<meta name="theme-color" content="#f7fbff">
+<link rel="canonical" href="https://mailtooling.com/privacy/">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css?v=privacy1">
+</head>
+<body>
+<header class="policy-header">
+<nav aria-label="Main">
+<a class="brand" href="../"><img src="../icon.png" width="46" height="46" alt="">Local Mail</a>
+<a href="../">Back to homepage</a>
+</nav>
+</header>
+<main class="policy" id="top">
+<p class="kicker">Local Mail for Mac · December 14, 2026</p>
+<h1>Privacy Policy</h1>
+<p class="lead">Local Mail is an email app for Mac from Click Construction. It keeps a searchable copy of synced email on your Mac. You can read and search mail without AI. Connecting an online agent or another service can send email content or details from it outside your Mac.</p>
+
+<div class="jump" role="navigation" aria-label="Privacy topics">
+<a href="#gmail">Google access</a>
+<a href="#sharing">Connected services</a>
+<a href="#storage">Storage</a>
+<a href="#deletion">Remove data</a>
+<a href="#contact">Contact</a>
+</div>
+
+<section id="gmail">
+<h2>What you give Local Mail access to</h2>
+<p>When you sign in with Google, Local Mail checks your verified email address against the account you chose. Google issues access and refresh tokens so the app can reconnect and sync while it runs without asking you to sign in each time.</p>
+<p>Google requires <a href="https://developers.google.com/workspace/gmail/imap/xoauth2-protocol">full Gmail access for IMAP and SMTP</a>. This permission allows Local Mail to read, compose, send, move and permanently delete messages. It covers your mailbox, even if you plan to use only search.</p>
+<p>Local Mail uses message text, subjects, sender and recipient addresses, dates, folders, read status and attachments to show conversations, search across accounts, organize messages and prepare replies. Sending a message delivers its contents and included files to the recipients through your mail provider. Mailbox changes can appear on your other devices.</p>
+<p>The Google sign-in request covers identity, email address and mail. Calendar and file actions use separate Mac permissions and destinations. Connecting Gmail alone does not give Local Mail access to Google Calendar or Drive.</p>
+</section>
+
+<section id="sharing">
+<h2>When information leaves your Mac</h2>
+<h3>Mail setup and display</h3>
+<p>Local Mail connects to your email provider for sign-in, sync and mail actions. When finding settings for a custom domain, it can look up the domain through DNS or Thunderbird’s provider directory and send the address to the domain’s setup service. Some custom-domain lookups may fall back to an unencrypted connection. Loading remote images can tell the image host your IP address and when an image was requested.</p>
+<h3>AI and connected agents</h3>
+<p>A local model can use message text for sorting, summaries and draft suggestions. In the Mac reader’s online mode, you can review the prompt before sending it to Anthropic’s Claude API. It can include instructions, selected email excerpts from several accounts and an attachment name.</p>
+<p>The Model Context Protocol (MCP) lets connected clients search and read mail and retrieve attachments. Depending on the tools available, clients can also send, move or delete mail. External clients manage their own approvals. Claude Code sends the content it reads to Anthropic. Other clients may pass results to their own providers. Check tool permissions and provider data settings before connecting.</p>
+<h3>Tasks and reminders</h3>
+<p><strong>Todoist</strong> receives the title, any due date and a link back to the message when you approve a task. The link uses a random identifier. Local Mail keeps the account, folder and message reference on your Mac. Completing the task in Local Mail updates Todoist.</p>
+<p><strong>Todo Tooling</strong> is a separate connection. Once enabled, it can automatically sync existing and new open Tasks and Waiting entries. Cards can include titles derived from email subjects, names, notes, mail folders, dates, tags, planning details and a link to the entry. Changes to titles, dates and completion status can sync back.</p>
+<h3>Calendars and files</h3>
+<p>With Calendar access, Local Mail checks busy times. If you confirm a hold, it saves the title and time to your default calendar. Other people may see it if the calendar is shared. Filing an attachment puts a copy and its filename in the folder you choose. Calendar and storage providers can sync this information, including files saved to Google Drive, iCloud Drive or OneDrive folders.</p>
+</section>
+
+<section id="storage">
+<h2>What stays on your Mac and for how long</h2>
+<p>Local Mail stores account settings, a searchable mail database, attachment data and diagnostic logs in its application data folder. Logs can include account addresses and message identifiers. The app keeps the current and previous server logs. App preferences can retain file paths and links to messages.</p>
+<p>Google sign-in uses HTTPS. Gmail connections use TLS. The Mac app encrypts stored account passwords and OAuth tokens in its account configuration with a key kept in the macOS login Keychain. That encryption does not cover the entire mail database, attachments or logs. The Mac reader keeps the API keys entered in its Claude and Todoist confirmation dialogs in memory until cleared or the app quits. Protect your Mac account, disk and backups.</p>
+<p>Sync can remove cached messages that disappear from the server. There is no fixed expiry for the mail cache. Local data can remain after you disconnect, remove an account or delete the app. Files you save, calendar entries, tasks and information already sent to other services remain subject to their own storage and deletion settings.</p>
+</section>
+
+<section id="deletion">
+<h2>Disconnect and remove data</h2>
+<ol>
+<li><strong>Stop access to Gmail.</strong> Open <a href="https://myaccount.google.com/connections">your Google Account connections</a>, select the connection used for Local Mail and remove access. This stops future access through that authorization. It does not erase copies already downloaded.</li>
+<li><strong>Remove the account configuration.</strong> In Local Mail, open Accounts and use Delete Account. This removes the entry from the account list and leaves your Google Account intact. Cached email can remain searchable. If you remove the last account, the app can restore account details from its local database on restart. Seeing the account again does not mean Gmail access was restored.</li>
+<li><strong>Stop connected tools.</strong> Disconnect Todo Tooling and remove Local Mail from your MCP clients. Quit Local Mail to stop its local server. Closing the window alone leaves it running.</li>
+<li><strong>Remove the main local data folder.</strong> In Settings → General → Data, use Show in Finder to locate the folder. Quit Local Mail before removing the folder. The default location is <code>~/Library/Application Support/RustyMail</code>. Removing this folder affects <strong>every account</strong> and may destroy unsynced drafts, queued mail and other local work. Save anything you need first.</li>
+<li><strong>Check remaining copies.</strong> Preferences, Keychain items, backups and separately saved attachments may remain. Review these separately, along with any copies in connected agents, tasks, calendars and synced folders. Contact the relevant provider to request deletion of information it holds.</li>
+</ol>
+</section>
+
+<section id="website">
+<h2>The website demo</h2>
+<p>The sample inbox at <a href="../">mailtooling.com</a> runs in your browser with fictional messages. It does not connect to your mailbox or send your draft replies. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> hosts the site and records visitors’ IP addresses for security.</p>
+</section>
+<section id="contact">
+<h2>Questions or deletion requests</h2>
+<p>Click Construction operates Local Mail. For privacy questions or to request deletion of data held by Click Construction, email <a href="mailto:support@clickconstruction.com">support@clickconstruction.com</a>.</p>
+<p>Please keep passwords, sign-in codes, access tokens and private message contents out of support requests.</p>
+</section>
+</main>
+<footer><a class="brand" href="../"><img src="../icon.png" width="36" height="36" alt="">Local Mail</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

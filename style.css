@@ -255,3 +255,27 @@ footer span{width:100%;order:3}
 @media(max-width:880px){.story{grid-template-columns:1fr;gap:24px}.approvals{margin-top:25px}.github{display:none}}
 @media(max-width:430px){nav{flex-wrap:wrap;gap:8px}nav .brand{font-size:17px}.navlinks{gap:11px}.navlinks a{font-size:13px}}
 @media(max-width:365px){nav{justify-content:center}.navlinks{justify-content:center;gap:21px;width:100%}}
+
+/* Privacy summary and policy */
+.privacy-lead{max-width:760px;color:var(--dim);margin:-10px 0 30px;font-size:18px}
+.policy-link{margin-top:30px;font-weight:600}
+.policy-link a,.policy a{text-decoration:underline;text-underline-offset:3px}
+.policy-link a:hover,.policy a:hover{color:var(--ink)}
+.policy{max-width:804px;margin:auto;padding:50px 32px;overflow-wrap:anywhere}
+.policy h1{font-size:clamp(38px,6vw,62px);line-height:1.09;letter-spacing:-.055em;margin:12px 0 20px}
+.policy .lead{font-size:20px;color:var(--ink)}
+.policy p,.policy li{color:#334e69}
+.policy p+p,.policy li+li{margin-top:12px}
+.policy section{border-top:1px solid var(--line);margin-top:34px;padding-top:28px;scroll-margin-top:10px}
+.policy h2{font-size:clamp(25px,4vw,32px);margin:0 0 15px;letter-spacing:-.035em}
+.policy h3{margin:20px 0 4px;font-size:18px;letter-spacing:-.02em}
+.policy ul,.policy ol{padding-left:23px;margin:12px 0 0}
+.policy .jump{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:22px;font-weight:550;font-size:15px}
+.policy .kicker{color:#155dbd}
+.policy code{font-size:.9em}
+@media(max-width:620px){
+  .policy{padding:30px 22px}
+  .policy .lead,.privacy-lead{font-size:17px}
+  .policy .jump{gap:8px 18px}
+  .policy-header nav{flex-wrap:wrap;gap:6px}
+}
