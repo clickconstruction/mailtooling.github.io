@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local Mail for Mac · Mail Tooling</title>
-<meta name="description" content="Explore Local Mail for Mac in a fictional inbox. Try an AI scheduling example, file a sample attachment, and turn an email into a task.">
+<title>Local Mail for Mac · Connect your email to AI agents with MCP</title>
+<meta name="description" content="Connect your AI agent to your email with Local Mail’s MCP server for Mac. Search across accounts, check the original messages, and review a draft before sending.">
 <meta name="theme-color" content="#f7fbff">
 <link rel="icon" href="./icon.png">
-<link rel="stylesheet" href="./style.css?v=connected1">
-<script defer src="./preview.js?v=connected1"></script>
+<link rel="stylesheet" href="./style.css?v=followup1">
+<script defer src="./preview.js?v=followup1"></script>
 </head>
 <body>
 <header><nav aria-label="Main"><a class="brand" href="#top"><img src="./icon.png" width="46" height="46" alt="">Local Mail</a>
-<div class="navlinks"><a href="#preview">Preview</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+<div class="navlinks"><a href="#preview">Preview</a><a href="#mcp">MCP</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
 <a class="github" href="https://github.com/clickconstruction/mailtooling.github.io">Website source <span aria-hidden="true">↗</span></a></nav></header>
 <main id="top">
 <section id="lm-walk" aria-labelledby="headline">
@@ -25,7 +25,7 @@
 </svg>
   <div class="mb-brand"><img width="46" height="46" alt="" src="./icon.png"><strong>Local Mail</strong> for Mac</div>
   <h1 id="headline">Your agent. <em>Every inbox.</em></h1>
-  <p class="intro">Find time on your calendar, file an attachment, or create a task. Start with an email from any account.</p>
+  <p class="intro" hidden><span>With <a class="mcp-label" href="#mcp">MCP</a>, you can</span> <span><button type="button" class="try-action" aria-controls="lm-response">find a time</button>,</span> <span><button type="button" class="draft-action" aria-controls="lm-reply" aria-expanded="false">draft a reply</button>,</span> <span>and <button type="button" class="task-action" aria-controls="lm-follow-up" aria-expanded="false">create a reminder</button></span> <span>from one email.</span></p>
   <div class="mac" id="preview" role="region" aria-label="Interactive sample inbox" hidden>
     <header>
       <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -108,6 +108,18 @@
               <button class="add"></button>
               <span class="saved" hidden><span role="status"></span><button class="undo">Undo</button></span>
             </div>
+            <div class="reply-area">
+              <div class="reply-bar"><label for="lm-reply" hidden></label><button type="button" aria-controls="lm-reply">Draft a reply</button></div>
+              <textarea id="lm-reply" rows="4" autocomplete="off" hidden></textarea>
+            </div>
+            <div class="follow-bar">
+              <button type="button" class="prepare-task" aria-controls="lm-follow-up">Create a reminder</button>
+              <div id="lm-follow-up" hidden>
+                <div><b class="follow-title"></b><small class="follow-detail"></small></div>
+                <button type="button" class="save-task">Add to Todoist</button>
+                <span class="task-saved" hidden><span role="status">Added to demo list</span> <button type="button" class="undo-task">Undo</button></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -124,13 +136,40 @@
   <p class="foot">Fictional mail and simulated connections. Nothing is sent or saved to your accounts.</p>
 </section>
 <div class="content">
+<section id="mcp" aria-labelledby="why-mail">
+  <div class="story">
+    <div>
+      <p class="kicker">Why I built Local Mail</p>
+      <h2 id="why-mail">I want to see the emails behind the answer.</h2>
+      <p>I built Local Mail to give my agent access to every inbox through MCP. I still choose what to send.</p>
+      <p>The <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol (MCP)</a> server on your Mac lets a local or online agent search your mail and read threads.</p>
+    </div>
+    <div class="example" role="group" aria-label="Example conversation based on the fictional inbox">
+      <p class="example-label">You</p>
+      <p class="question">“Find a time for Friday’s walkthrough and draft a reply for me to review.”</p>
+      <p class="example-label">Your agent</p>
+      <p>All three say they’re free from <strong>10 to 11 AM</strong> on Friday. I haven’t checked your calendar.</p>
+      <div class="originals" role="group" aria-label="Read the original sample emails" hidden>
+        <a href="#preview" data-source="0">Maya · Gmail</a>
+        <a href="#preview" data-source="1">Grace · iCloud</a>
+        <a href="#preview" data-source="2">Leo · Outlook</a>
+      </div>
+      <p class="draft"><strong>Draft reply</strong>Would 10:30 to 11 AM on Friday work for the cabin walkthrough?</p>
+    </div>
+  </div>
+  <aside class="approvals"><h3>Who can send, move, or delete mail?</h3>
+    <p>Local Mail’s built-in assistant asks first. External MCP clients can act directly, so check their approval settings before connecting.</p>
+  </aside>
+</section>
 <section id="privacy"><p class="kicker">Privacy</p><h2>What stays on your Mac?</h2>
 <div class="columns">
 <article><h3>Mail and search</h3><p>Local Mail keeps a searchable copy of your synced messages on your Mac. It talks directly to your email provider to sync folders, move messages and send mail.</p></article>
 <article><h3>Optional local AI</h3><p>Connect a local model to suggest folders, draft replies or answer questions about your mail. You can search without setting up a model.</p></article>
-<article><h3>Connected tools</h3><p>If you enable Todo Tooling, follow-up details such as subjects, names, dates, notes, tags and folders go to that service. External AI clients can also access mail through the tools you enable.</p></article>
+<article><h3>Connected tools</h3><p>Online agents can share email content with their providers. Claude Code sends what it reads to Anthropic. If you enable Todo Tooling, it can receive subjects, names, dates, notes, tags and folders for follow-ups.</p></article>
 </div></section>
 <section id="faq"><p class="kicker">FAQ</p><h2>Before you get started</h2>
+<details><summary>Can I use my own agent?</summary><p>Yes. Use a client that supports MCP over HTTP on your Mac. For Claude Code, open Local Mail → Settings → Claude. Choose Detailed to work with individual messages or Assistant to delegate broader jobs to a local model. Review the client’s tool permissions before you start.</p></details>
+<details><summary>How do I stop agent access?</summary><p>Quit Local Mail to stop its MCP server. Closing the window leaves it running. To disconnect a client, remove Local Mail from that client’s MCP settings. Disconnecting won’t erase information an agent has already received.</p></details>
 <details><summary>Can I download Local Mail?</summary><p>This is a preview of Local Mail for macOS 14 or later. A public installer isn’t available here yet. The sample inbox works in your browser without a mail account.</p></details>
 <details><summary>Which accounts can I use?</summary><p>Local Mail supports multiple accounts, including Gmail, Outlook.com and providers that use IMAP and SMTP. Work or school accounts may require approval from your administrator.</p></details>
 <details><summary>How do Tasks and Waiting differ?</summary><p>Tasks are things you plan to do. Waiting tracks things you need from someone else. Both keep a link to the message so you can find the original conversation.</p></details>

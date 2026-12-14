@@ -5,12 +5,12 @@
   const all=s=>Array.from(root.querySelectorAll(s));
   const rows=all('.row');
   const samples=[
-    {id:'meeting',initials:'MC',request:'Can you find 30 minutes for all four of us to walk through the cabin on Friday? Grace and Leo emailed you their times separately.',body:'I’m free from 9 to 11 AM. Let me know what works.',quote:'9 to 11 AM',ask:'Ask AI to find a time',again:'Find a time again',context:'3 emails across 3 inboxes',action:'Hold time',done:'Held on demo calendar'},
-    {id:'file',initials:'GK',request:'I’ve attached the updated finish schedule. Please keep revision B with the other Lake Cabin plans so we can find it at the walkthrough.',body:'Friday works for me from 10 AM to noon. I’ll bring the keys.',quote:'revision B',ask:'Ask AI where to file this',again:'Suggest a folder again',context:'This message and its PDF',action:'Save a copy',done:'Saved to demo files'},
-    {id:'task',initials:'LP',request:'Could you pick up the white oak samples from Mill Street Lumber by Thursday? We’ll compare them with the cabinets on Friday.',body:'I can meet you, Maya and Grace at the cabin from 9:30 to 11 AM.',quote:'pick up the white oak samples from Mill Street Lumber by Thursday',ask:'Ask AI to draft a task',again:'Draft the task again',context:'This Outlook message',action:'Add to Todoist',done:'Added to demo list'}
+    {id:'meeting',step:'find a time',task:'Confirm Friday’s cabin walkthrough with Maya',due:'Before Friday',initials:'MC',request:'Can you find 30 minutes for all four of us to walk through the cabin on Friday? Grace and Leo emailed you their times separately.',body:'I’m free from 9 to 11 AM. Let me know what works.',quote:'9 to 11 AM',ask:'Ask AI to find a time',again:'Find a time again',context:'3 emails across 3 inboxes',action:'Hold time',done:'Held on demo calendar'},
+    {id:'file',step:'file the PDF',task:'Bring revision B to the cabin walkthrough',due:'Friday',initials:'GK',request:'I’ve attached the updated finish schedule. Please keep revision B with the other Lake Cabin plans so we can find it at the walkthrough.',body:'Friday works for me from 10 AM to noon. I’ll bring the keys.',quote:'revision B',ask:'Ask AI where to file this',again:'Suggest a folder again',context:'This message and its PDF',action:'Save a copy',done:'Saved to demo files'},
+    {id:'task',step:'check the deadline',task:'Pick up white oak samples at Mill Street Lumber',due:'Thursday',initials:'LP',request:'Could you pick up the white oak samples from Mill Street Lumber by Thursday? We’ll compare them with the cabinets on Friday.',body:'I can meet you, Maya and Grace at the cabin from 9:30 to 11 AM.',quote:'pick up the white oak samples from Mill Street Lumber by Thursday',ask:'Ask AI for the deadline',again:'Check the deadline again',context:'This Outlook message'}
   ];
   function initial(){
-    return {selected:0,calendar:true,drive:0,threads:samples.map(()=>({mode:'local',runs:0,open:false,saved:false}))};
+    return {selected:0,calendar:true,drive:0,threads:samples.map(()=>({mode:'local',runs:0,open:false,saved:false,taskOpen:false,taskSaved:false}))};
   }
   let state=initial();
   let reviewingTime=false;
@@ -30,6 +30,7 @@
   function showLetter(){
     const i=state.selected, msg=current(),row=rows[i];
     const name=row.querySelector('b').textContent;
+    one('.try-action').textContent=msg.step;
     one('.rightpane').dataset.selected=i;
     one('#lm-subject').textContent=row.querySelector('strong').textContent;
     one('#lm-from').textContent=name;
@@ -42,7 +43,7 @@
     fill('#lm-body',msg.body,quote);
     one('.attachment').hidden=i!==1;
     all('[data-mail]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.mail)===i));
-    rows.forEach((row,j)=>row.classList.toggle('done',state.threads[j].saved));
+    rows.forEach((row,j)=>row.classList.toggle('done',state.threads[j].saved || state.threads[j].taskSaved));
   }
   function search(){
     const text=one('.library input').value.trim().toLowerCase();
@@ -52,10 +53,42 @@
     one('.result p').hidden=found;
     one('.openfile small').textContent=folder()+' · From Grace Kim';
   }
+  const edits=new Map();
+  function suggestedReply(){
+    if(current().id==='meeting'){
+      return state.calendar
+        ? 'Hi Maya, would Friday from 10:30 to 11 AM work for the cabin walkthrough? That works for Grace, Leo and me.'
+        : 'Hi Maya, it looks like you, Grace and Leo are free from 10 to 11 AM on Friday. Let me check my calendar before we pick a time.';
+    }
+    if(current().id==='file')return 'Hi Grace, thanks for sending revision B. Is this the version we should bring to the cabin walkthrough on Friday?';
+    return 'Hi Leo, what size white oak samples should I ask for at Mill Street Lumber?';
+  }
+  function renderReply(){
+    const visible=thread().open && Boolean(thread().replyOpen);
+    one('.draft-action').setAttribute('aria-expanded',String(visible));
+    one('.reply-bar button').textContent=visible?'Hide draft':edits.has(state.selected)?'Review draft':'Draft a reply';
+    one('.reply-bar label').hidden=!visible;
+    one('.reply-bar label').textContent='Draft to '+one('#lm-from').textContent+' · Unsent';
+    const field=one('#lm-reply');
+    field.hidden=!visible;
+    field.value=visible?(edits.get(state.selected)??suggestedReply()):'';
+  }
+  function renderTask(){
+    const t=thread(), m=current();
+    one('.task-action').setAttribute('aria-expanded',String(t.open && t.taskOpen));
+    one('.prepare-task').hidden=t.taskOpen;
+    one('#lm-follow-up').hidden=!t.taskOpen;
+    one('.follow-title').textContent=m.task;
+    one('.follow-detail').textContent=m.due+' · Linked to '+one('#lm-sign').textContent+'’s email';
+    one('.save-task').hidden=t.taskSaved;
+    one('.task-saved').hidden=!t.taskSaved;
+  }
   function render(){
     const t=thread(), m=current();
     const meeting=m.id==='meeting',file=m.id==='file';
     showLetter();
+    renderReply();
+    renderTask();
     one('#agent').value=t.mode;
     one('.calendar').hidden=!meeting;
     one('.calendar input').checked=state.calendar;
@@ -80,18 +113,18 @@
       why='Grace identifies revision B in her email. The PDF lists the project and the materials, including white oak.';
       action='Lake Cabin – Finish schedule – Rev B.pdf';
     }else{
-      title='Pick up the white oak samples';
-      why='Leo needs them for Friday’s walkthrough. He asks you to pick them up by Thursday.';
-      action='Mill Street Lumber · Due Thursday · Linked to Leo’s email';
+      title='Pickup by Thursday';
+      why='Leo needs the white oak samples from Mill Street Lumber for Friday’s walkthrough.';
+      action='';
     }
     one('#answer').textContent=title;
     one('.why').textContent=why;
     one('.tasktext span').textContent=action;
-    one('.todo').hidden=meeting&&!state.calendar;
-    one('.add').textContent=m.action;
+    one('.todo').hidden=m.id==='task'||(meeting&&!state.calendar);
+    one('.add').textContent=m.action||'';
     one('.add').hidden=t.saved;
     one('.saved').hidden=!t.saved;
-    one('.saved span').textContent=m.done;
+    one('.saved span').textContent=m.done||'';
     one('.library').hidden=!state.threads[1].saved;
     search();
   }
@@ -113,20 +146,74 @@
       show(one('article'));
     }
   });
-  one('.ask').onclick=()=>{
+  const originals=document.querySelector('#mcp .originals');
+  if(originals){
+    originals.querySelectorAll('[data-source]').forEach(link=>{
+      link.onclick=event=>{
+        event.preventDefault();
+        const index=Number(link.dataset.source);
+        openMail(index,false,true);
+        rows[index].focus({preventScroll:true});
+        one('#preview').scrollIntoView({block:'start'});
+      };
+    });
+    originals.hidden=false;
+  }
+  function prepareTask(){
+    reviewingTime=false;
+    const t=thread();
+    if(!t.open)t.runs+=1;
+    t.open=true;
+    t.taskOpen=true;
+    render();
+    one(t.taskSaved?'.undo-task':'.save-task').focus({preventScroll:true});
+    show(one('#lm-follow-up'));
+  }
+  one('.task-action').onclick=prepareTask;
+  one('.prepare-task').onclick=prepareTask;
+  one('.save-task').onclick=()=>{
+    thread().taskSaved=true;
+    render();
+    one('.undo-task').focus({preventScroll:true});
+  };
+  one('.undo-task').onclick=()=>{
+    thread().taskSaved=false;
+    render();
+    one('.save-task').focus({preventScroll:true});
+  };
+  function askAgent(){
     reviewingTime=false;
     const t=thread();
     t.runs+=1;t.open=true;
     render();
-    show(one('#lm-response'));
+    one('#answer').scrollIntoView({block:'center',behavior:'instant'});
+  }
+  one('#lm-reply').oninput=e=>edits.set(state.selected,e.target.value);
+  function draftResponse(){
+    reviewingTime=false;
+    const t=thread();
+    if(!t.open)t.runs+=1;
+    t.open=true;
+    t.replyOpen=true;
+    render();
+    one('#lm-reply').focus({preventScroll:true});
+    show(one('.reply-area'));
+  }
+  one('.draft-action').onclick=draftResponse;
+  one('.reply-bar button').onclick=()=>{
+    if(!thread().replyOpen)return draftResponse();
+    thread().replyOpen=false;
+    render();
   };
+  one('.try-action').onclick=askAgent;
+  one('.ask').onclick=askAgent;
   one('.closeai').onclick=()=>{
     thread().open=false;
     render();one('.ask').focus({preventScroll:true});
   };
   one('#agent').onchange=e=>{
     const t=thread();
-    t.mode=e.target.value;t.open=false;t.runs=t.saved?1:0;
+    t.mode=e.target.value;t.open=false;t.runs=t.saved||t.taskSaved?1:0;
     render();
   };
   one('.calendar input').onchange=e=>{state.calendar=e.target.checked;render()};
@@ -149,8 +236,10 @@
     one('summary').focus({preventScroll:true});show(one('.attachment'));
   };
   one('.reset').onclick=()=>{
+    edits.clear();
     reviewingTime=false;state=initial();one('.attachment').open=false;one('.library input').value='';render();
   };
   render();
   one('#preview').hidden=false;
+  one('.intro').hidden=false;
 })();
